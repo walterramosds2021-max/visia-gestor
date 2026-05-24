@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISIA · Visão Estratégica, Ação Imediata</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a1a}
+
+/* BASE MOBILE */
+.hero{background:#0a1628;padding:48px 24px 40px;text-align:center}
+.hero-eye{font-size:10px;letter-spacing:.14em;color:#4d7fff;text-transform:uppercase;margin-bottom:16px;font-weight:500}
+.hero-logo{font-size:44px;font-weight:800;letter-spacing:.1em;color:#fff;margin-bottom:4px}
+.hero-logo span{color:#6aa3ff}
+.hero-tag{font-size:11px;color:#4d7fff;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;font-weight:600}
+.hero-h{font-size:22px;font-weight:500;color:#fff;line-height:1.4;margin-bottom:6px}
+.hero-h em{font-style:normal;color:#6aa3ff}
+.hero-sub{font-size:14px;color:#4d7fff;margin-bottom:14px;font-weight:400}
+.hero-p{font-size:13px;color:#6b8cba;line-height:1.7}
+
+.sec{padding:36px 24px;background:#fff}
+.sec-alt{padding:36px 24px;background:#f5f5f3}
+.lbl{font-size:10px;letter-spacing:.12em;color:#4d7fff;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.lbl-light{font-size:10px;letter-spacing:.12em;color:#6aa3ff;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.ttl{font-size:19px;font-weight:600;color:#111;margin-bottom:10px;line-height:1.3}
+.ttl em{font-style:normal;color:#4d7fff}
+.dsc{font-size:13px;color:#555;line-height:1.7;margin-bottom:24px}
+
+/* AGENTES — empilhados no mobile */
+.agents{display:flex;flex-direction:column;gap:14px}
+.agent{background:#fff;border:1px solid #e8e8e8;border-radius:14px;overflow:hidden}
+.agent-bar{height:4px}
+.bar-a{background:linear-gradient(90deg,#854F0B,#EF9F27)}
+.bar-b{background:linear-gradient(90deg,#1a3a8f,#4d7fff)}
+.bar-c{background:linear-gradient(90deg,#1a8f3a,#4dff7f)}
+.agent-head{padding:16px 16px 10px;display:flex;align-items:center;gap:12px}
+.agent-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.av-a{background:#FEF3E2;color:#7A4500}
+.av-b{background:#EBF3FF;color:#0C3D8A}
+.av-c{background:#E8F5E9;color:#1B5E20}
+.agent-role{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.ar-a{color:#854F0B}.ar-b{color:#185FA5}.ar-c{color:#3B6D11}
+.agent-name{font-size:13px;font-weight:600;color:#111}
+.agent-body{padding:0 16px 16px}
+.agent-action{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid #f0f0f0}
+.aa-dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.dot-a{background:#EF9F27}.dot-b{background:#4d7fff}.dot-c{background:#3B6D11}
+.aa-text{font-size:12px;color:#555;line-height:1.5}
+
+/* SEMÁFORO — 2 colunas no mobile, 3 no tablet, 6 no desktop */
+.semaforo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:28px}
+.setor-card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:12px 14px}
+.setor-name{font-size:11px;font-weight:600;color:#333;margin-bottom:8px}
+.sbar-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.sbar-label{font-size:10px;color:#999;width:38px;flex-shrink:0}
+.sbar-track{flex:1;height:5px;background:#f0f0f0;border-radius:3px;overflow:hidden}
+.sbar-fill{height:100%;border-radius:3px}
+.sbar-count{font-size:10px;font-weight:600;width:12px;text-align:right}
+.sc-red{color:#A32D2D}.sc-amber{color:#854F0B}.sc-green{color:#3B6D11}
+
+/* ALERTAS — 1 coluna mobile */
+.alerts-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:0}
+.alert-card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;overflow:hidden}
+.alert-header{padding:10px 14px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #f0f0f0;gap:8px;flex-wrap:wrap}
+.alert-produto{font-size:13px;font-weight:600;color:#111}
+.alert-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.ab-red{background:#FFF0F0;color:#8B0000;border:1px solid #fcc}
+.ab-amber{background:#FEF3E2;color:#7A4500;border:1px solid #fad}
+.alert-body{padding:10px 14px;display:flex;gap:12px;flex-wrap:wrap}
+.alert-info{font-size:11px;color:#888}
+.alert-info strong{color:#444;font-weight:600}
+.alert-dias{font-size:13px;font-weight:700;width:100%}
+.dias-red{color:#A32D2D}.dias-amber{color:#854F0B}
+
+/* TIPOS DE TAREFAS — 2 colunas + 1 centralizado mobile */
+.task-types{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:0}
+.tt-card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:14px;text-align:center}
+.tt-icon{font-size:22px;margin-bottom:8px}
+.tt-name{font-size:12px;font-weight:600;color:#111;margin-bottom:4px}
+.tt-desc{font-size:11px;color:#888;line-height:1.4}
+.tt-tag{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:6px}
+.ttt-amber{background:#FEF3E2;color:#7A4500}
+.ttt-red{background:#FFF0F0;color:#8B0000}
+.ttt-green{background:#E8F5E9;color:#1B5E20}
+.ttt-blue{background:#EBF3FF;color:#0C3D8A}
+.ttt-purple{background:#F3EFFF;color:#4A148C}
+
+/* FLUXO */
+.flow-track{display:flex;flex-direction:column;position:relative}
+.flow-track::before{content:'';position:absolute;left:23px;top:23px;bottom:23px;width:2px;background:linear-gradient(180deg,#1a3a8f,#4d7fff,#3B6D11);z-index:0}
+.flow-item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;position:relative;z-index:1}
+.fi-node{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid;font-size:18px}
+.fn-1{background:#EBF3FF;border-color:#4d7fff}
+.fn-2{background:#FEF3E2;border-color:#EF9F27}
+.fn-3{background:#FFF0F0;border-color:#E24B4A}
+.fn-4{background:#EBF3FF;border-color:#4d7fff}
+.fn-5{background:#E8F5E9;border-color:#3B6D11}
+.fi-body{flex:1;background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:12px 14px}
+.fi-who{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.fw-1,.fw-4{color:#185FA5}
+.fw-2{color:#854F0B}
+.fw-3{color:#A32D2D}
+.fw-5{color:#3B6D11}
+.fi-title{font-size:13px;font-weight:600;color:#111;margin-bottom:5px}
+.fi-desc{font-size:12px;color:#666;line-height:1.6;margin-bottom:10px}
+.fi-tags{display:flex;gap:5px;flex-wrap:wrap}
+.ftag{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600}
+.ft-blue{background:#EBF3FF;color:#0C3D8A}
+.ft-amber{background:#FEF3E2;color:#7A4500}
+.ft-red{background:#FFF0F0;color:#8B0000}
+.ft-green{background:#E8F5E9;color:#1B5E20}
+.ft-gray{background:#f5f5f3;color:#666;border:1px solid #e0e0e0}
+.connector{display:flex;align-items:center;gap:8px;padding:4px 0 4px 56px}
+.con-line{flex:1;height:1px;background:#e0e0e0}
+.con-text{font-size:10px;color:#aaa;white-space:nowrap}
+
+/* CENAS — 1 coluna mobile */
+.scene-grid{display:flex;flex-direction:column;gap:12px}
+.scene{background:#fff;border:1px solid #e8e8e8;border-radius:12px;overflow:hidden}
+.scene-top{padding:10px 14px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:8px;background:#f9f9f7;flex-wrap:wrap}
+.st-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;background:#EBF3FF;color:#0C3D8A}
+.st-who{font-size:11px;color:#aaa}
+.scene-body{padding:14px}
+.scene-title{font-size:13px;font-weight:600;color:#111;margin-bottom:6px}
+.scene-text{font-size:12px;color:#666;line-height:1.6;margin-bottom:10px}
+.scene-result{font-size:11px;padding:7px 12px;border-left:3px solid #4d7fff;background:#EBF3FF;color:#0C3D8A;line-height:1.5;border-radius:0 6px 6px 0}
+
+/* VISÃO */
+.vision{background:#0a1628;padding:40px 24px;text-align:center}
+.vt{font-size:20px;font-weight:600;color:#fff;line-height:1.4;margin-bottom:12px}
+.vt em{font-style:normal;color:#6aa3ff}
+.vd{font-size:13px;color:#6b8cba;line-height:1.7;margin-bottom:28px}
+.vpills-large{display:flex;flex-direction:column;gap:12px}
+.vpill-large{background:rgba(77,127,255,.10);border:1px solid rgba(77,127,255,.25);border-radius:12px;padding:16px 18px;text-align:left}
+.vpl-icon{font-size:20px;margin-bottom:8px}
+.vpl-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px}
+.vpl-desc{font-size:12px;color:#6b8cba;line-height:1.5}
+
+/* CTA */
+.cta{background:#f5f5f3;padding:64px 24px;text-align:center}
+.cta-inner{max-width:600px;margin:0 auto}
+.cta-box{border:1px solid #c8d8f0;border-radius:14px;padding:24px;background:#fff;margin-top:40px}
+
+/* RODAPÉ */
+.footer{background:#0a1628;padding:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fl{font-size:16px;font-weight:800;letter-spacing:.1em;color:#fff}
+.fl span{color:#6aa3ff}
+.ft{font-size:11px;color:#3a5070;margin-top:3px}
+.fb{font-size:11px;background:rgba(77,127,255,.14);border:1px solid rgba(77,127,255,.22);border-radius:20px;padding:6px 14px;color:#4d7fff;font-weight:500}
+
+/* TABLET — 640px+ */
+@media(min-width:640px){
+  .hero{padding:60px 40px 50px}
+  .hero-h{font-size:26px}
+  .sec,.sec-alt{padding:44px 40px}
+  .agents{display:grid;grid-template-columns:repeat(3,1fr)}
+  .semaforo-grid{grid-template-columns:repeat(3,1fr)}
+  .alerts-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+  .task-types{grid-template-columns:repeat(3,1fr)}
+  .scene-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+  .vpills-large{display:grid;grid-template-columns:repeat(2,1fr)}
+  .cta{padding:80px 40px}
+  .footer{padding:28px 40px}
+}
+
+/* DESKTOP — 1024px+ */
+@media(min-width:1024px){
+  .hero-h{font-size:28px;max-width:540px;margin-left:auto;margin-right:auto}
+  .hero-p{max-width:460px;margin-left:auto;margin-right:auto}
+  .semaforo-grid{grid-template-columns:repeat(6,1fr)}
+  .task-types{grid-template-columns:repeat(5,1fr)}
+  .ttl{font-size:22px}
+  .dsc{max-width:520px}
+}
+
+/* ═══════════════════════════════════════
+   CTAs & LEAD CAPTURE
+═══════════════════════════════════════ */
+
+/* Botão hero */
+.hero-cta-btn{
+  display:inline-block;
+  margin-top:24px;
+  background:linear-gradient(90deg,#1a6fff,#4d7fff);
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  padding:13px 28px;
+  border-radius:50px;
+  border:none;
+  cursor:pointer;
+  font-family:inherit;
+  letter-spacing:.03em;
+  box-shadow:0 4px 20px rgba(26,111,255,0.35);
+  transition:all .2s;
+}
+.hero-cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,111,255,0.5)}
+
+/* CTA inline (faixa entre seções) */
+.cta-strip{
+  background:#EBF3FF;
+  border-top:1px solid #c8d8f0;
+  border-bottom:1px solid #c8d8f0;
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.cta-strip-text{font-size:13px;color:#0C3D8A;font-weight:500;line-height:1.5}
+.cta-strip-text span{display:block;font-size:11px;color:#4d7fff;font-weight:400;margin-top:2px}
+.cta-strip-btn{
+  flex-shrink:0;
+  background:#1a6fff;
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  padding:10px 22px;
+  border-radius:50px;
+  border:none;
+  cursor:pointer;
+  font-family:inherit;
+  white-space:nowrap;
+  transition:all .2s;
+}
+.cta-strip-btn:hover{background:#0f55d4}
+
+/* Chat lead capture */
+.lead-section{
+  background:#f5f5f3;
+  padding:40px 24px;
+}
+.lead-section .cta-inner{max-width:600px;margin:0 auto}
+.lead-box{
+  background:#fff;
+  border:1px solid #c8d8f0;
+  border-radius:16px;
+  overflow:hidden;
+  margin-top:20px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.06);
+}
+.lead-header{
+  background:#075E54;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.lead-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:#128C7E;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  border:2px solid rgba(255,255,255,0.3);
+}
+.lead-header-info{}
+.lead-header-name{font-size:14px;font-weight:600;color:#fff}
+.lead-header-status{font-size:11px;color:#9de0d6}
+
+.lead-messages{
+  background:#ECE5DD;
+  padding:16px;
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c9bc' fill-opacity='0.3'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.msg-bubble{
+  max-width:82%;
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:13px;
+  line-height:1.55;
+  position:relative;
+}
+.msg-bot{
+  background:#fff;
+  color:#111;
+  border-radius:0 8px 8px 8px;
+  align-self:flex-start;
+  box-shadow:0 1px 2px rgba(0,0,0,0.1);
+}
+.msg-bot::before{
+  content:'';position:absolute;top:0;left:-7px;
+  border:7px solid transparent;
+  border-top-color:#fff;border-left:none;
+}
+.msg-user{
+  background:#DCF8C6;
+  color:#111;
+  border-radius:8px 0 8px 8px;
+  align-self:flex-end;
+  box-shadow:0 1px 2px rgba(0,0,0,0.1);
+}
+.msg-time{font-size:10px;color:#aaa;text-align:right;margin-top:3px}
+.msg-typing{display:flex;gap:4px;align-items:center;padding:12px 14px}
+.dot-typing{width:7px;height:7px;border-radius:50%;background:#aaa;animation:typing 1.2s infinite}
+.dot-typing:nth-child(2){animation-delay:.2s}
+.dot-typing:nth-child(3){animation-delay:.4s}
+@keyframes typing{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+.lead-form{padding:16px;border-top:1px solid #f0f0f0;display:flex;flex-direction:column;gap:10px}
+.lead-input{
+  width:100%;border:1px solid #e0e0e0;border-radius:8px;
+  padding:11px 14px;font-size:14px;font-family:inherit;
+  color:#111;outline:none;transition:border .2s;
+}
+.lead-input:focus{border-color:#1a6fff}
+.lead-input::placeholder{color:#bbb}
+.lead-send-btn{
+  width:100%;
+  background:#25D366;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:13px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .2s;
+}
+.lead-send-btn:hover{background:#1ebe5d}
+.lead-send-btn:disabled{background:#ccc;cursor:not-allowed}
+.lead-success{
+  display:none;
+  padding:20px;
+  text-align:center;
+  background:#E8F5E9;
+  border-top:1px solid #c8e6c9;
+}
+.lead-success-icon{font-size:32px;margin-bottom:8px}
+.lead-success-title{font-size:15px;font-weight:600;color:#1B5E20;margin-bottom:4px}
+.lead-success-text{font-size:13px;color:#388E3C;line-height:1.5}
+
+/* Botão WhatsApp flutuante */
+.wpp-float{
+  position:fixed;
+  bottom:24px;right:20px;
+  z-index:9999;
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+}
+.wpp-bubble{
+  background:#fff;
+  border:1px solid #e0e0e0;
+  border-radius:12px;
+  padding:10px 14px;
+  font-size:12px;
+  color:#333;
+  box-shadow:0 4px 16px rgba(0,0,0,0.12);
+  max-width:200px;
+  line-height:1.4;
+  animation:popFloat .4s ease;
+  display:none;
+}
+.wpp-bubble strong{color:#075E54;display:block;margin-bottom:2px}
+.wpp-btn{
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,0.45);
+  transition:all .2s;
+  animation:popFloat .4s ease;
+}
+.wpp-btn:hover{transform:scale(1.08);box-shadow:0 6px 26px rgba(37,211,102,0.55)}
+.wpp-btn svg{width:28px;height:28px;fill:#fff}
+.wpp-notif{
+  position:absolute;top:-4px;right:-4px;
+  width:18px;height:18px;border-radius:50%;
+  background:#e74c3c;color:#fff;
+  font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid #fff;
+}
+@keyframes popFloat{from{opacity:0;transform:scale(0.7) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.wpp-btn{animation:pulse-ring 2.5s infinite, popFloat .4s ease}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eye">Apresentação operacional</div>
+  <div class="hero-logo">VI<span>S</span>IA</div>
+  <div class="hero-tag">Visão Estratégica, Ação Imediata</div>
+  <div class="hero-h">Processo, disciplina e rastreio</div>
+  <div class="hero-sub">do recebimento ao cliente</div>
+  <div class="hero-p">Visia não é um sistema instalado sobre a operação. É o fluxo de trabalho da loja — com cada pessoa no seu papel, cada ação no seu momento, cada resultado registrado.</div>
+  <button class="hero-cta-btn" onclick="document.getElementById('lead-capture').scrollIntoView({behavior:'smooth'})">Agendar demonstração ao vivo →</button>
+</div>
+
+<!-- AGENTES -->
+<div class="sec">
+  <div class="lbl">Quem faz acontecer</div>
+  <div class="ttl">Três visões, <em>uma cadeia contínua</em></div>
+  <div class="dsc">O Visia organiza quem já existe na loja — sem criar cargos, sem mudar estrutura. Cada perfil tem sua tela, sua responsabilidade e sua visibilidade.</div>
+  <div class="agents">
+    <div class="agent">
+      <div class="agent-bar bar-a"></div>
+      <div class="agent-head">
+        <div class="agent-av av-a">GE</div>
+        <div><div class="agent-role ar-a">Gerente</div><div class="agent-name">Vê, decide e acompanha</div></div>
+      </div>
+      <div class="agent-body">
+        <div class="agent-action"><div class="aa-dot dot-a"></div><div class="aa-text">Monitora painel de validade por setor em tempo real</div></div>
+        <div class="agent-action"><div class="aa-dot dot-a"></div><div class="aa-text">Cria tarefas com tipo de ação e instrução ao executor</div></div>
+        <div class="agent-action"><div class="aa-dot dot-a"></div><div class="aa-text">Acompanha execução e emite follow-ups necessários para agilidade da ação</div></div>
+        <div class="agent-action"><div class="aa-dot dot-a"></div><div class="aa-text">Visualiza e analisa histórico de perdas por produto e setor, sem a necessidade de extração de relatório</div></div>
+      </div>
+    </div>
+    <div class="agent">
+      <div class="agent-bar bar-b"></div>
+      <div class="agent-head">
+        <div class="agent-av av-b">EX</div>
+        <div><div class="agent-role ar-b">Executor · Repositor</div><div class="agent-name">Recebe, age e confirma</div></div>
+      </div>
+      <div class="agent-body">
+        <div class="agent-action"><div class="aa-dot dot-b"></div><div class="aa-text">Recebe tarefa no Tablet com produto e instrução clara para execução</div></div>
+        <div class="agent-action"><div class="aa-dot dot-b"></div><div class="aa-text">Inicia e conclui tarefas com um toque</div></div>
+        <div class="agent-action"><div class="aa-dot dot-b"></div><div class="aa-text">Tempo de execução registrado automaticamente</div></div>
+        <div class="agent-action"><div class="aa-dot dot-b"></div><div class="aa-text">Registra detalhes quando há impedimento — gerente é avisado no mesmo instante</div></div>
+      </div>
+    </div>
+    <div class="agent">
+      <div class="agent-bar bar-c"></div>
+      <div class="agent-head">
+        <div class="agent-av av-c">AD</div>
+        <div><div class="agent-role ar-c">Admin · Diretoria</div><div class="agent-name">Configura e expande</div></div>
+      </div>
+      <div class="agent-body">
+        <div class="agent-action"><div class="aa-dot dot-c"></div><div class="aa-text">Define parâmetros de alerta por setor e produto</div></div>
+        <div class="agent-action"><div class="aa-dot dot-c"></div><div class="aa-text">Gerencia usuários, perfis e permissões de acesso</div></div>
+        <div class="agent-action"><div class="aa-dot dot-c"></div><div class="aa-text">Acessa relatórios consolidados de todas as lojas</div></div>
+        <div class="agent-action"><div class="aa-dot dot-c"></div><div class="aa-text">Replica o processo para novas lojas da rede</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEMÁFORO + ALERTAS -->
+<div class="sec-alt">
+  <div class="lbl">Painel em tempo real</div>
+  <div class="ttl">Semáforo por setor — <em>visão instantânea do risco</em></div>
+  <div class="dsc">O gerente abre o painel e em segundos sabe onde agir. Cada setor tem seus próprios parâmetros — a lógica é da operação, não do sistema.</div>
+  <div class="semaforo-grid">
+    <div class="setor-card">
+      <div class="setor-name">Padaria</div>
+      <div class="sbar-row"><span class="sbar-label sc-red">Crítico</span><div class="sbar-track"><div class="sbar-fill" style="width:60%;background:#A32D2D"></div></div><span class="sbar-count sc-red">2</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-amber">Alerta</span><div class="sbar-track"><div class="sbar-fill" style="width:40%;background:#EF9F27"></div></div><span class="sbar-count sc-amber">2</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-green">Normal</span><div class="sbar-track"><div class="sbar-fill" style="width:20%;background:#3B6D11"></div></div><span class="sbar-count sc-green">2</span></div>
+    </div>
+    <div class="setor-card">
+      <div class="setor-name">Rotisseria</div>
+      <div class="sbar-row"><span class="sbar-label sc-red">Crítico</span><div class="sbar-track"><div class="sbar-fill" style="width:40%;background:#A32D2D"></div></div><span class="sbar-count sc-red">2</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-amber">Alerta</span><div class="sbar-track"><div class="sbar-fill" style="width:20%;background:#EF9F27"></div></div><span class="sbar-count sc-amber">2</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-green">Normal</span><div class="sbar-track"><div class="sbar-fill" style="width:0%;background:#3B6D11"></div></div><span class="sbar-count sc-green">0</span></div>
+    </div>
+    <div class="setor-card">
+      <div class="setor-name">Frios</div>
+      <div class="sbar-row"><span class="sbar-label sc-red">Crítico</span><div class="sbar-track"><div class="sbar-fill" style="width:50%;background:#A32D2D"></div></div><span class="sbar-count sc-red">2</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-amber">Alerta</span><div class="sbar-track"><div class="sbar-fill" style="width:20%;background:#EF9F27"></div></div><span class="sbar-count sc-amber">1</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-green">Normal</span><div class="sbar-track"><div class="sbar-fill" style="width:20%;background:#3B6D11"></div></div><span class="sbar-count sc-green">1</span></div>
+    </div>
+    <div class="setor-card">
+      <div class="setor-name">Açougue</div>
+      <div class="sbar-row"><span class="sbar-label sc-red">Crítico</span><div class="sbar-track"><div class="sbar-fill" style="width:20%;background:#A32D2D"></div></div><span class="sbar-count sc-red">1</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-amber">Alerta</span><div class="sbar-track"><div class="sbar-fill" style="width:20%;background:#EF9F27"></div></div><span class="sbar-count sc-amber">1</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-green">Normal</span><div class="sbar-track"><div class="sbar-fill" style="width:0%;background:#3B6D11"></div></div><span class="sbar-count sc-green">0</span></div>
+    </div>
+    <div class="setor-card">
+      <div class="setor-name">Peixaria</div>
+      <div class="sbar-row"><span class="sbar-label sc-red">Crítico</span><div class="sbar-track"><div class="sbar-fill" style="width:20%;background:#A32D2D"></div></div><span class="sbar-count sc-red">1</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-amber">Alerta</span><div class="sbar-track"><div class="sbar-fill" style="width:0%;background:#EF9F27"></div></div><span class="sbar-count sc-amber">0</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-green">Normal</span><div class="sbar-track"><div class="sbar-fill" style="width:0%;background:#3B6D11"></div></div><span class="sbar-count sc-green">0</span></div>
+    </div>
+    <div class="setor-card">
+      <div class="setor-name">Mercearia</div>
+      <div class="sbar-row"><span class="sbar-label sc-red">Crítico</span><div class="sbar-track"><div class="sbar-fill" style="width:0%;background:#A32D2D"></div></div><span class="sbar-count sc-red">0</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-amber">Alerta</span><div class="sbar-track"><div class="sbar-fill" style="width:20%;background:#EF9F27"></div></div><span class="sbar-count sc-amber">1</span></div>
+      <div class="sbar-row"><span class="sbar-label sc-green">Normal</span><div class="sbar-track"><div class="sbar-fill" style="width:40%;background:#3B6D11"></div></div><span class="sbar-count sc-green">2</span></div>
+    </div>
+  </div>
+
+  <div class="lbl" style="margin-top:8px">Alertas ativos — dados reais da loja piloto</div>
+  <div class="ttl">O sistema identifica, <em>o gerente decide</em></div>
+  <div class="dsc">Alertas gerados automaticamente com base na validade e nos parâmetros de cada setor.</div>
+  <div class="alerts-grid">
+    <div class="alert-card">
+      <div class="alert-header"><div class="alert-produto">Pão Brioche</div><div class="alert-badge ab-red">🔴 CRÍTICO · 1D P/ VENCER</div></div>
+      <div class="alert-body">
+        <div class="alert-info"><strong>Setor:</strong> Padaria</div><div class="alert-info"><strong>Qtd:</strong> 15 KG</div>
+        <div class="alert-info"><strong>Local:</strong> Gondola</div><div class="alert-info"><strong>Vence:</strong> 11/05/2026</div>
+        <div class="alert-dias dias-red">1 dia restante</div>
+      </div>
+    </div>
+    <div class="alert-card">
+      <div class="alert-header"><div class="alert-produto">Filé de Salmão</div><div class="alert-badge ab-red">🔴 CRÍTICO · 1D P/ VENCER</div></div>
+      <div class="alert-body">
+        <div class="alert-info"><strong>Setor:</strong> Peixaria</div><div class="alert-info"><strong>Qtd:</strong> 8 KG</div>
+        <div class="alert-info"><strong>Local:</strong> Gondola</div><div class="alert-info"><strong>Vence:</strong> 11/05/2026</div>
+        <div class="alert-dias dias-red">1 dia restante</div>
+      </div>
+    </div>
+    <div class="alert-card">
+      <div class="alert-header"><div class="alert-produto">Costela Suína</div><div class="alert-badge ab-amber">🟡 ALERTA · 4D P/ VENCER</div></div>
+      <div class="alert-body">
+        <div class="alert-info"><strong>Setor:</strong> Açougue</div><div class="alert-info"><strong>Qtd:</strong> 18 KG</div>
+        <div class="alert-info"><strong>Local:</strong> Gondola</div><div class="alert-info"><strong>Vence:</strong> 15/05/2026</div>
+        <div class="alert-dias dias-amber">4 dias restantes</div>
+      </div>
+    </div>
+    <div class="alert-card">
+      <div class="alert-header"><div class="alert-produto">Pizza Portuguesa Resf</div><div class="alert-badge ab-red">🔴 CRÍTICO · 5D P/ VENCER</div></div>
+      <div class="alert-body">
+        <div class="alert-info"><strong>Setor:</strong> Frios</div><div class="alert-info"><strong>Qtd:</strong> 25 UN</div>
+        <div class="alert-info"><strong>Local:</strong> Gondola</div><div class="alert-info"><strong>Vence:</strong> 16/05/2026</div>
+        <div class="alert-dias dias-red">5 dias restantes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA STRIP 1 -->
+<div class="cta-strip">
+  <div class="cta-strip-text">
+    Quer ver esse painel com os dados da sua loja?
+    <span>30 minutos. Ao vivo. Sem slides.</span>
+  </div>
+  <button class="cta-strip-btn" onclick="document.getElementById('lead-capture').scrollIntoView({behavior:'smooth'})">Agendar agora</button>
+</div>
+
+<!-- TIPOS DE TAREFAS -->
+<div class="sec">
+  <div class="lbl">Tipos de ação</div>
+  <div class="ttl">Cada risco tem <em>uma resposta operacional</em></div>
+  <div class="dsc">O gerente escolhe o tipo de tarefa — o sistema garante que ela chegue ao executor certo com a instrução certa.</div>
+  <div class="task-types">
+    <div class="tt-card"><div class="tt-icon">🏷️</div><div class="tt-name">Promoção</div><div class="tt-desc">Desconto imediato para girar o produto antes do vencimento</div><div class="tt-tag ttt-amber">Mais usada</div></div>
+    <div class="tt-card"><div class="tt-icon">🗑️</div><div class="tt-name">Descarte</div><div class="tt-desc">Retirada registrada com motivo, data e responsável</div><div class="tt-tag ttt-red">Rastreado</div></div>
+    <div class="tt-card"><div class="tt-icon">🤝</div><div class="tt-name">Doação</div><div class="tt-desc">Destinação para entidade parceira com registro completo</div><div class="tt-tag ttt-green">Impacto social</div></div>
+    <div class="tt-card"><div class="tt-icon">📦</div><div class="tt-name">Mover Gondola</div><div class="tt-desc">Exposição prioritária para produto em alerta no estoque</div><div class="tt-tag ttt-blue">Exposição</div></div>
+    <div class="tt-card"><div class="tt-icon">🔖</div><div class="tt-name">Remarcar Validade</div><div class="tt-desc">Reetiquetagem com nova data para produção própria</div><div class="tt-tag ttt-purple">Produção própria</div></div>
+  </div>
+</div>
+
+<!-- FLUXO -->
+<div class="sec-alt">
+  <div class="lbl">Fluxo operacional</div>
+  <div class="ttl">Um processo <em>contínuo e rastreável</em></div>
+  <div class="dsc">Cada etapa tem dono, gatilho e resultado. A rastreabilidade é total — do lote ao relatório gerencial.</div>
+  <div class="flow-track">
+    <div class="flow-item">
+      <div class="fi-node fn-1">📥</div>
+      <div class="fi-body">
+        <div class="fi-who fw-1">Repositor · Recebimento</div>
+        <div class="fi-title">Lote entra na loja com validade registrada</div>
+        <div class="fi-desc">NF-e XML lido automaticamente, produção própria com validade calculada, ou entrada manual. Produto, quantidade, localização e data ficam no sistema.</div>
+        <div class="fi-tags"><span class="ftag ft-blue">NF-e XML</span><span class="ftag ft-blue">Produção própria</span><span class="ftag ft-gray">Manual</span></div>
+      </div>
+    </div>
+    <div class="connector"><div class="con-line"></div><div class="con-text">atualização automática</div><div class="con-line"></div></div>
+    <div class="flow-item">
+      <div class="fi-node fn-2">🔴</div>
+      <div class="fi-body">
+        <div class="fi-who fw-2">Sistema · Semáforo FEFO</div>
+        <div class="fi-title">Cada lote recebe classificação automática</div>
+        <div class="fi-desc">Crítico, alerta ou saudável — com parâmetros por setor. Padaria: 3 dias. Frios: 7 dias. Mercearia: 15 dias.</div>
+        <div class="fi-tags"><span class="ftag ft-red">Crítico</span><span class="ftag ft-amber">Alerta</span><span class="ftag ft-green">Saudável</span></div>
+      </div>
+    </div>
+    <div class="connector"><div class="con-line"></div><div class="con-text">gerente notificado</div><div class="con-line"></div></div>
+    <div class="flow-item">
+      <div class="fi-node fn-3">⚡</div>
+      <div class="fi-body">
+        <div class="fi-who fw-3">Gerente · Decisão</div>
+        <div class="fi-title">Gerente vê o risco e cria a tarefa certa</div>
+        <div class="fi-desc">Com o painel na mão, o gerente escolhe a ação e envia ao executor com instrução clara e prazo.</div>
+        <div class="fi-tags"><span class="ftag ft-amber">Promoção</span><span class="ftag ft-blue">Mover gondola</span><span class="ftag ft-green">Doação</span><span class="ftag ft-red">Descarte</span></div>
+      </div>
+    </div>
+    <div class="connector"><div class="con-line"></div><div class="con-text">tarefa no tablet em segundos</div><div class="con-line"></div></div>
+    <div class="flow-item">
+      <div class="fi-node fn-4">📱</div>
+      <div class="fi-body">
+        <div class="fi-who fw-4">Executor · Tablet</div>
+        <div class="fi-title">Executor recebe, age e confirma com cronômetro</div>
+        <div class="fi-desc">A tarefa aparece com instrução, produto e localização. Um toque para iniciar, um toque para concluir. Recebe follow-up com instruções adicionais — gerente avisado na hora.</div>
+        <div class="fi-tags"><span class="ftag ft-blue">Iniciar</span><span class="ftag ft-green">Concluir</span><span class="ftag ft-red">Follow-up</span><span class="ftag ft-gray">Cronômetro</span></div>
+      </div>
+    </div>
+    <div class="connector"><div class="con-line"></div><div class="con-text">registro automático</div><div class="con-line"></div></div>
+    <div class="flow-item">
+      <div class="fi-node fn-5">✅</div>
+      <div class="fi-body">
+        <div class="fi-who fw-5">Histórico · Rastreio completo</div>
+        <div class="fi-title">Tudo registrado — quem, quando, quanto, o quê</div>
+        <div class="fi-desc">Quem recebeu, quem criou, quem executou, quanto tempo levou, qual o resultado. O gerente tem o histórico de cada lote. A diretoria vê o consolidado de todas as lojas.</div>
+        <div class="fi-tags"><span class="ftag ft-green">Rastreio por lote</span><span class="ftag ft-green">Histórico de perdas</span><span class="ftag ft-green">Relatório gerencial</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CENAS REAIS -->
+<div class="sec">
+  <div class="lbl">A operação em cenas reais</div>
+  <div class="ttl">Como o Visia <em>vive dentro da loja</em></div>
+  <div class="dsc">Quatro momentos do dia em que o processo faz diferença concreta — sem depender de memória, papel ou rádio.</div>
+  <div class="scene-grid">
+    <div class="scene">
+      <div class="scene-top"><div class="st-badge">07h30 · Abertura</div><div class="st-who">Gerente · Painel</div></div>
+      <div class="scene-body">
+        <div class="scene-title">Gerente abre o dia com plano</div>
+        <div class="scene-text">Antes de pisar no piso, já sabe: 3 críticos na Rotisseria, 2 alertas na Padaria. Cria as tarefas, define prioridades e distribui em 5 minutos.</div>
+        <div class="scene-result">Nenhum produto vence por falta de atenção — o dia começa organizado.</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-top"><div class="st-badge">09h15 · Operação</div><div class="st-who">Executor · Tablet</div></div>
+      <div class="scene-body">
+        <div class="scene-title">Encarregado age sem esperar ordem verbal</div>
+        <div class="scene-text">Notificação chega: "Pão Brioche — 15 KG — aplicar 20% e etiquetar para exposição." Encarregado executa e confirma. Sem recados, sem papel.</div>
+        <div class="scene-result">A ação certa, no momento certo, pela pessoa certa.</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-top"><div class="st-badge">14h00 · Ação</div><div class="st-who">Gerente → Executor</div></div>
+      <div class="scene-body">
+        <div class="scene-title">Decisão imediata antes do prejuízo</div>
+        <div class="scene-text">Produto vencendo — Gerente determina a ação, gera a tarefa e encarregado recebe o alerta e cumpre o determinado antes que o produto vença na gondola.</div>
+        <div class="scene-result">O fluxo não quebra — ele sinaliza e continua.</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-top"><div class="st-badge">18h00 · Fechamento</div><div class="st-who">Gerente · Histórico</div></div>
+      <div class="scene-body">
+        <div class="scene-title">Relatório do dia sem esforço</div>
+        <div class="scene-text">5 tarefas concluídas, 1 descarte registrado com motivo, 0 produtos vencidos sem ação prévia. A diretoria vê o consolidado semanal com dados reais.</div>
+        <div class="scene-result">Decisão baseada em dado — não em estimativa.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA STRIP 2 -->
+<div class="cta-strip">
+  <div class="cta-strip-text">
+    Sua operação já funciona. O Visia dá a visibilidade que falta.
+    <span>Demonstração gratuita — veja funcionando na prática.</span>
+  </div>
+  <button class="cta-strip-btn" onclick="document.getElementById('lead-capture').scrollIntoView({behavior:'smooth'})">Quero ver ao vivo</button>
+</div>
+
+<!-- VISÃO -->
+<div class="vision">
+  <div class="lbl-light" style="margin-bottom:14px">A visão</div>
+  <div class="vt">Ser <em>referência nacional</em> começa com processos</div>
+  <div class="vd">Sua rede já tem a operação. O Visia dá a disciplina, o rastreio e os dados para transformar o que já funciona em vantagem competitiva real — e replicável para cada loja do grupo.</div>
+  <div class="vpills-large">
+    <div class="vpill-large"><div class="vpl-icon">⚙️</div><div class="vpl-title">Processo nativo da operação</div><div class="vpl-desc">Integrado ao fluxo diário da loja — sem camadas extras, sem mudança de rotina</div></div>
+    <div class="vpill-large"><div class="vpl-icon">🔗</div><div class="vpl-title">Rastreio end-to-end</div><div class="vpl-desc">Do recebimento ao descarte, cada lote com histórico completo de quem, quando e o quê</div></div>
+    <div class="vpill-large"><div class="vpl-icon">🏪</div><div class="vpl-title">Escalável para toda a rede</div><div class="vpl-desc">O mesmo processo replicável para cada loja do sua rede com um clique</div></div>
+    <div class="vpill-large"><div class="vpl-icon">📊</div><div class="vpl-title">Dados reais para decisão real</div><div class="vpl-desc">Histórico de perdas, tendências e desempenho — sem extrair planilha, sem esperar relatório</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-inner">
+    <div class="lbl">Sobre o Visia</div>
+    <p style="font-size:18px;font-weight:500;color:#111;line-height:1.8;margin-bottom:20px;margin-top:8px">
+      Visia é uma ferramenta desenvolvida por profissional especialista em fluxos e processos operacionais, que usa a tecnologia para ajustar rotinas e maximizar resultados.
+    </p>
+    <p style="font-size:15px;color:#555;line-height:1.9;margin-bottom:0">
+      Atuando diretamente na organização do trabalho, sem alterações bruscas e sem análises teóricas — é processo aplicado na prática, <strong style="color:#111;font-weight:600">de pessoas para pessoas, de problemas para soluções.</strong>
+    </p>
+    <div class="cta-box">
+      <div style="font-size:10px;letter-spacing:.1em;color:#4d7fff;text-transform:uppercase;font-weight:600;margin-bottom:10px">Próximo passo</div>
+      <div style="font-size:18px;font-weight:600;color:#111;margin-bottom:8px">Agende uma demonstração ao vivo</div>
+      <div style="font-size:13px;color:#888;line-height:1.7">Veja o Visia funcionando na loja piloto com dados reais do sua rede.<br>30 minutos. Sem apresentação de slides. Só o processo na prática.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Formulário oculto para Netlify Forms detectar no deploy -->
+<form name="visia-leads" netlify netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="visia-leads">
+  <input type="text" name="nome">
+  <input type="text" name="whatsapp">
+  <input type="text" name="data">
+  <input type="text" name="bot-field">
+</form>
+
+<!-- LEAD CAPTURE -->
+<div class="lead-section" id="lead-capture">
+  <div class="lead-section" style="padding:0">
+  <div class="cta-inner">
+    <div class="lbl">Próximo passo</div>
+    <div class="ttl" style="color:#111">Agende uma <em>demonstração ao vivo</em></div>
+    <div class="dsc">Veja o Visia funcionando com dados reais. 30 minutos. Sem slides. Só o processo na prática.</div>
+
+    <div class="lead-box" id="lead-capture">
+      <!-- Header estilo WhatsApp -->
+      <div class="lead-header">
+        <div class="lead-avatar">🤖</div>
+        <div class="lead-header-info">
+          <div class="lead-header-name">Visia · Agendamento</div>
+          <div class="lead-header-status">● online agora</div>
+        </div>
+      </div>
+
+      <!-- Mensagens -->
+      <div class="lead-messages" id="lead-msgs">
+        <div class="msg-bubble msg-bot" id="msg1">
+          Olá! 👋 Fico feliz que chegou até aqui.<br><br>
+          Para agendar sua demonstração, me diz: <strong>qual é o seu nome?</strong>
+          <div class="msg-time">agora</div>
+        </div>
+      </div>
+
+      <!-- Formulário progressivo -->
+      <div class="lead-form" id="lead-form">
+        <input class="lead-input" id="lead-input" type="text" placeholder="Digite aqui..." autocomplete="off" onkeydown="if(event.key==='Enter')leadNext()"/>
+        <button class="lead-send-btn" id="lead-btn" onclick="leadNext()">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          Enviar
+        </button>
+      </div>
+
+      <!-- Sucesso -->
+      <div class="lead-success" id="lead-success">
+        <div class="lead-success-icon">✅</div>
+        <div class="lead-success-title">Perfeito, {{nome}}!</div>
+        <div class="lead-success-text">Aguarde — em breve vamos entrar em contato pelo seu WhatsApp para confirmar o melhor horário. 🚀</div>
+        <a id="lead-wpp-btn" href="#" target="_blank" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#25D366;color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:50px;text-decoration:none;font-family:inherit;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Confirmar pelo WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- RODAPÉ -->
+<div class="footer">
+  <div>
+    <div class="fl">VI<span>S</span>IA</div>
+    <div class="ft">Visão Estratégica, Ação Imediata · sua rede</div>
+  </div>
+  <div class="fb">Piloto ativo</div>
+</div>
+
+<!-- WHATSAPP FLUTUANTE -->
+<div class="wpp-float" id="wpp-float">
+  <div class="wpp-bubble" id="wpp-bubble">
+    <strong>Fale comigo agora 👋</strong>
+    Tire dúvidas ou agende sua demonstração direto no WhatsApp.
+  </div>
+  <button class="wpp-btn" onclick="openWpp()" title="Falar no WhatsApp">
+    <div class="wpp-notif">1</div>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+</div>
+
+<script>
+// ── WhatsApp flutuante ──
+var wppShown = false;
+setTimeout(function(){
+  var b = document.getElementById('wpp-bubble');
+  if(b){ b.style.display='block'; wppShown=true; }
+  setTimeout(function(){
+    if(b) b.style.display='none';
+  }, 5000);
+}, 3000);
+
+function openWpp(){
+  var msg = encodeURIComponent('Olá! Vi a apresentação do Visia e gostaria de agendar uma demonstração.');
+  window.open('https://wa.me/5511939297744?text='+msg, '_blank');
+}
+
+// ── Chat de captura de lead ──
+var step = 0;
+var leadData = { nome:'', whatsapp:'' };
+
+var questions = [
+  { field:'nome',     ask:'Qual é o seu nome?',                           placeholder:'Seu nome...' },
+  { field:'whatsapp', ask:'Ótimo, {nome}! 😊 Me passa seu WhatsApp com DDD:', placeholder:'(11) 99999-9999' },
+];
+
+function addMsg(text, type){
+  var msgs = document.getElementById('lead-msgs');
+  var div = document.createElement('div');
+  div.className = 'msg-bubble ' + (type==='bot' ? 'msg-bot' : 'msg-user');
+  div.innerHTML = text + '<div class="msg-time">agora</div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping(cb){
+  var msgs = document.getElementById('lead-msgs');
+  var t = document.createElement('div');
+  t.className = 'msg-bubble msg-bot';
+  t.id = 'typing-ind';
+  t.innerHTML = '<div class="msg-typing"><div class="dot-typing"></div><div class="dot-typing"></div><div class="dot-typing"></div></div>';
+  msgs.appendChild(t);
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(function(){
+    var el = document.getElementById('typing-ind');
+    if(el) el.remove();
+    cb();
+  }, 1000);
+}
+
+function leadNext(){
+  var input = document.getElementById('lead-input');
+  var val = input.value.trim();
+  if(!val) return;
+
+  // Mensagem do usuário
+  addMsg(val, 'user');
+  input.value = '';
+
+  if(step === 0){
+    leadData.nome = val;
+    step = 1;
+    showTyping(function(){
+      var q = questions[1].ask.replace('{nome}', leadData.nome);
+      addMsg(q, 'bot');
+      document.getElementById('lead-input').placeholder = questions[1].placeholder;
+    });
+  } else if(step === 1){
+    leadData.whatsapp = val;
+    step = 2;
+    document.getElementById('lead-btn').disabled = true;
+    document.getElementById('lead-input').disabled = true;
+
+    showTyping(function(){
+      addMsg('Perfeito! 🎉 Já anotei aqui.<br>Aguarde que <strong>em breve entramos em contato</strong> pelo seu WhatsApp para confirmar o melhor horário. Até já!', 'bot');
+      setTimeout(function(){
+        document.getElementById('lead-form').style.display = 'none';
+        var s = document.getElementById('lead-success');
+        s.style.display = 'block';
+        s.querySelector('.lead-success-title').textContent = 'Perfeito, ' + leadData.nome + '!';
+
+        // ── Envia lead para Netlify Forms (funciona em qualquer dispositivo) ──
+        var formData = new URLSearchParams();
+        formData.append('form-name', 'visia-leads');
+        formData.append('nome', leadData.nome);
+        formData.append('whatsapp', leadData.whatsapp);
+        formData.append('data', new Date().toLocaleString('pt-BR'));
+        formData.append('bot-field', '');
+
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString()
+        }).catch(function(e){ console.log('Netlify Forms:', e); });
+
+        // Remove botão de WA da tela de sucesso
+        var wppBtn = document.getElementById('lead-wpp-btn');
+        if(wppBtn) wppBtn.style.display = 'none';
+      }, 1800);
+    });
+  }
+}
+
+// Permite Enter no input
+document.getElementById('lead-input').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') leadNext();
+});
+</script>
+</body>
+</html>

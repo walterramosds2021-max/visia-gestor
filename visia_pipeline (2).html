@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visia · Pipeline de Leads</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f2f5;color:#1a1a1a;min-height:100vh}
+
+/* ── HEADER ── */
+.header{background:#0a1628;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.header-logo{font-size:20px;font-weight:800;letter-spacing:.1em;color:#fff}
+.header-logo span{color:#6aa3ff}
+.header-title{font-size:13px;color:#4d7fff;font-weight:500;letter-spacing:.05em}
+.header-right{display:flex;align-items:center;gap:10px}
+.badge-live{font-size:11px;background:rgba(77,127,255,.18);border:1px solid rgba(77,127,255,.3);border-radius:20px;padding:5px 12px;color:#6aa3ff;font-weight:500}
+.btn-clear{font-size:11px;background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.25);border-radius:20px;padding:5px 12px;color:#e74c3c;font-weight:500;cursor:pointer;font-family:inherit}
+.btn-clear:hover{background:rgba(231,76,60,.2)}
+
+/* ── STATS BAR ── */
+.stats-bar{background:#fff;border-bottom:1px solid #e8e8e8;padding:14px 24px;display:flex;gap:24px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:8px}
+.stat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.stat-label{font-size:12px;color:#888}
+.stat-val{font-size:15px;font-weight:700;color:#111}
+
+/* ── BOARD ── */
+.board{display:flex;gap:16px;padding:24px;overflow-x:auto;min-height:calc(100vh - 120px);align-items:flex-start}
+
+/* ── COLUMN ── */
+.col{flex:0 0 280px;background:#e8eaed;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.col-header{padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.col-header-left{display:flex;align-items:center;gap:8px}
+.col-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.col-title{font-size:13px;font-weight:700;color:#333}
+.col-count{font-size:11px;background:rgba(0,0,0,0.1);border-radius:20px;padding:2px 8px;color:#555;font-weight:600}
+.col-cards{padding:0 10px 12px;display:flex;flex-direction:column;gap:8px;min-height:80px;flex:1}
+
+/* Cores das colunas */
+.col-gerado   .col-header{background:#dce8ff;border-bottom:2px solid #4d7fff}
+.col-negoc    .col-header{background:#fff3dc;border-bottom:2px solid #EF9F27}
+.col-ganho    .col-header{background:#dcf0dc;border-bottom:2px solid #27ae60}
+.col-perdido  .col-header{background:#fce8e8;border-bottom:2px solid #e74c3c}
+
+.col-gerado  .col-dot{background:#4d7fff}
+.col-negoc   .col-dot{background:#EF9F27}
+.col-ganho   .col-dot{background:#27ae60}
+.col-perdido .col-dot{background:#e74c3c}
+
+/* ── CARD ── */
+.lead-card{
+  background:#fff;
+  border-radius:10px;
+  padding:14px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.08);
+  border:1px solid #e8e8e8;
+  cursor:grab;
+  transition:box-shadow .15s, transform .15s;
+  position:relative;
+}
+.lead-card:active{cursor:grabbing;box-shadow:0 6px 20px rgba(0,0,0,0.15);transform:scale(1.02)}
+.lead-card.dragging{opacity:0.45}
+.card-name{font-size:14px;font-weight:600;color:#111;margin-bottom:4px}
+.card-wpp{font-size:12px;color:#27ae60;font-weight:500;display:flex;align-items:center;gap:5px;margin-bottom:10px}
+.card-date{font-size:10px;color:#bbb;margin-bottom:12px}
+.card-actions{display:flex;gap:6px;flex-wrap:wrap}
+.card-btn{font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;border:none;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-negoc{background:#fff3dc;color:#854F0B;border:1px solid #f5d080}
+.btn-negoc:hover{background:#EF9F27;color:#fff}
+.btn-ganho{background:#dcf0dc;color:#1B5E20;border:1px solid #a0d8a0}
+.btn-ganho:hover{background:#27ae60;color:#fff}
+.btn-perdido{background:#fce8e8;color:#8B0000;border:1px solid #f0b0b0}
+.btn-perdido:hover{background:#e74c3c;color:#fff}
+.btn-gerado{background:#dce8ff;color:#0C3D8A;border:1px solid #a0c0f0}
+.btn-gerado:hover{background:#4d7fff;color:#fff}
+.btn-wpp-card{background:#dcf8e8;color:#075E54;border:1px solid #a0ddb8}
+.btn-wpp-card:hover{background:#25D366;color:#fff}
+.card-status-tag{position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.5px}
+.tag-gerado  {background:#dce8ff;color:#1a6fff}
+.tag-negoc   {background:#fff3dc;color:#854F0B}
+.tag-ganho   {background:#dcf0dc;color:#1B5E20}
+.tag-perdido {background:#fce8e8;color:#8B0000}
+
+/* Drop zone highlight */
+.col-cards.drag-over{background:rgba(77,127,255,0.08);border-radius:8px;outline:2px dashed #4d7fff}
+
+/* ── EMPTY STATE ── */
+.col-empty{text-align:center;padding:28px 16px;color:#bbb;font-size:12px;line-height:1.6}
+.col-empty-icon{font-size:24px;margin-bottom:8px;opacity:.4}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;align-items:center;justify-content:center;padding:24px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:380px;box-shadow:0 8px 40px rgba(0,0,0,0.2)}
+.modal-title{font-size:16px;font-weight:700;color:#111;margin-bottom:4px}
+.modal-sub{font-size:12px;color:#888;margin-bottom:20px}
+.modal-field{margin-bottom:14px}
+.modal-label{font-size:11px;font-weight:600;color:#555;margin-bottom:5px;display:block;letter-spacing:.03em}
+.modal-input{width:100%;border:1px solid #e0e0e0;border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;color:#111;outline:none}
+.modal-input:focus{border-color:#4d7fff}
+.modal-actions{display:flex;gap:8px;margin-top:20px}
+.modal-save{flex:1;background:#4d7fff;color:#fff;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.modal-save:hover{background:#1a6fff}
+.modal-cancel{padding:11px 18px;background:#f5f5f3;color:#555;border:none;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:#fff;font-size:13px;padding:10px 20px;border-radius:50px;opacity:0;transition:all .3s;pointer-events:none;z-index:200;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .board{padding:12px;gap:12px}
+  .col{flex:0 0 240px}
+  .stats-bar{gap:14px;padding:10px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="header-logo">VI<span>S</span>IA</div>
+    <div class="header-title">Pipeline de Leads</div>
+  </div>
+  <div class="header-right">
+    <span class="badge-live" id="total-badge">0 leads</span>
+    <button class="btn-clear" onclick="confirmClear()">Limpar tudo</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-dot" style="background:#4d7fff"></div><span class="stat-label">Gerados:</span><span class="stat-val" id="cnt-gerado">0</span></div>
+  <div class="stat"><div class="stat-dot" style="background:#EF9F27"></div><span class="stat-label">Em negociação:</span><span class="stat-val" id="cnt-negoc">0</span></div>
+  <div class="stat"><div class="stat-dot" style="background:#27ae60"></div><span class="stat-label">Ganhos:</span><span class="stat-val" id="cnt-ganho">0</span></div>
+  <div class="stat"><div class="stat-dot" style="background:#e74c3c"></div><span class="stat-label">Perdidos:</span><span class="stat-val" id="cnt-perdido">0</span></div>
+</div>
+
+<!-- BOARD -->
+<div class="board">
+  <div class="col col-gerado" id="col-gerado">
+    <div class="col-header">
+      <div class="col-header-left">
+        <div class="col-dot"></div>
+        <div class="col-title">Lead Gerado</div>
+      </div>
+      <div class="col-count" id="cnt-col-gerado">0</div>
+    </div>
+    <div class="col-cards" id="cards-gerado" ondragover="onDragOver(event)" ondrop="onDrop(event,'gerado')" ondragleave="onDragLeave(event)">
+      <div class="col-empty" id="empty-gerado"><div class="col-empty-icon">📥</div>Nenhum lead ainda.<br>Os leads do site aparecem aqui automaticamente.</div>
+    </div>
+  </div>
+
+  <div class="col col-negoc" id="col-negoc">
+    <div class="col-header">
+      <div class="col-header-left">
+        <div class="col-dot"></div>
+        <div class="col-title">Em Negociação</div>
+      </div>
+      <div class="col-count" id="cnt-col-negoc">0</div>
+    </div>
+    <div class="col-cards" id="cards-negoc" ondragover="onDragOver(event)" ondrop="onDrop(event,'negoc')" ondragleave="onDragLeave(event)">
+      <div class="col-empty" id="empty-negoc"><div class="col-empty-icon">💬</div>Mova leads aqui<br>quando iniciar contato.</div>
+    </div>
+  </div>
+
+  <div class="col col-ganho" id="col-ganho">
+    <div class="col-header">
+      <div class="col-header-left">
+        <div class="col-dot"></div>
+        <div class="col-title">Ganho</div>
+      </div>
+      <div class="col-count" id="cnt-col-ganho">0</div>
+    </div>
+    <div class="col-cards" id="cards-ganho" ondragover="onDragOver(event)" ondrop="onDrop(event,'ganho')" ondragleave="onDragLeave(event)">
+      <div class="col-empty" id="empty-ganho"><div class="col-empty-icon">🏆</div>Leads convertidos<br>aparecem aqui.</div>
+    </div>
+  </div>
+
+  <div class="col col-perdido" id="col-perdido">
+    <div class="col-header">
+      <div class="col-header-left">
+        <div class="col-dot"></div>
+        <div class="col-title">Perdido</div>
+      </div>
+      <div class="col-count" id="cnt-col-perdido">0</div>
+    </div>
+    <div class="col-cards" id="cards-perdido" ondragover="onDragOver(event)" ondrop="onDrop(event,'perdido')" ondragleave="onDragLeave(event)">
+      <div class="col-empty" id="empty-perdido"><div class="col-empty-icon">❌</div>Leads não convertidos<br>ficam aqui.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDIÇÃO -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-title">Editar lead</div>
+    <div class="modal-sub">Atualize as informações do contato</div>
+    <div class="modal-field">
+      <label class="modal-label">Nome</label>
+      <input class="modal-input" id="edit-nome" type="text" placeholder="Nome do lead">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">WhatsApp</label>
+      <input class="modal-input" id="edit-wpp" type="text" placeholder="(11) 99999-9999">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Anotação</label>
+      <input class="modal-input" id="edit-nota" type="text" placeholder="Ex: Tem 3 lojas, reunião dia 20...">
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="modal-save" onclick="saveEdit()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+var STORAGE_KEY = 'visia_leads_v1';
+var leads = [];
+var dragId = null;
+var editId = null;
+
+// ── Storage ──
+function saveLeads(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(leads)); }catch(e){}
+}
+function loadLeads(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) leads = JSON.parse(raw);
+  }catch(e){ leads=[]; }
+}
+
+// ── Render ──
+var cols = ['gerado','negoc','ganho','perdido'];
+var colLabels = {gerado:'Lead Gerado',negoc:'Em Negociação',ganho:'Ganho',perdido:'Perdido'};
+var tagLabels  = {gerado:'Gerado',negoc:'Negociando',ganho:'Ganho',perdido:'Perdido'};
+
+function render(){
+  cols.forEach(function(col){
+    var container = document.getElementById('cards-'+col);
+    var empty = document.getElementById('empty-'+col);
+    var colLeads = leads.filter(function(l){ return l.status === col; });
+
+    // Remove cards antigos (mantém empty)
+    Array.from(container.children).forEach(function(el){
+      if(!el.classList.contains('col-empty')) el.remove();
+    });
+
+    empty.style.display = colLeads.length ? 'none' : 'block';
+
+    colLeads.forEach(function(lead){
+      container.appendChild(buildCard(lead));
+    });
+
+    // Contadores
+    document.getElementById('cnt-col-'+col).textContent = colLeads.length;
+    document.getElementById('cnt-'+col).textContent = colLeads.length;
+  });
+
+  document.getElementById('total-badge').textContent = leads.length + (leads.length===1?' lead':' leads');
+}
+
+function buildCard(lead){
+  var div = document.createElement('div');
+  div.className = 'lead-card';
+  div.setAttribute('draggable','true');
+  div.setAttribute('data-id', lead.id);
+
+  // Botões de ação por coluna
+  var actionBtns = '';
+  if(lead.status !== 'negoc')
+    actionBtns += '<button class="card-btn btn-negoc" onclick="moveLead(\''+lead.id+'\',\'negoc\')">💬 Negociando</button>';
+  if(lead.status !== 'ganho')
+    actionBtns += '<button class="card-btn btn-ganho" onclick="moveLead(\''+lead.id+'\',\'ganho\')">✅ Ganho</button>';
+  if(lead.status !== 'perdido')
+    actionBtns += '<button class="card-btn btn-perdido" onclick="moveLead(\''+lead.id+'\',\'perdido\')">✗ Perdido</button>';
+  if(lead.status !== 'gerado')
+    actionBtns += '<button class="card-btn btn-gerado" onclick="moveLead(\''+lead.id+'\',\'gerado\')">↩ Voltar</button>';
+
+  var wppNum = lead.whatsapp.replace(/\D/g,'');
+  var wppBtn = wppNum ? '<button class="card-btn btn-wpp-card" onclick="openWpp(\''+wppNum+'\',\''+encodeURIComponent(lead.nome)+'\')">📲 WhatsApp</button>' : '';
+
+  var nota = lead.nota ? '<div style="font-size:11px;color:#666;background:#f9f9f7;border-radius:6px;padding:6px 8px;margin-bottom:8px;line-height:1.4">📝 '+lead.nota+'</div>' : '';
+
+  div.innerHTML =
+    '<div class="card-status-tag tag-'+lead.status+'">'+tagLabels[lead.status]+'</div>'+
+    '<div class="card-name">'+escHtml(lead.nome)+'</div>'+
+    '<div class="card-wpp">'+
+      '<svg viewBox="0 0 24 24" width="12" height="12" fill="#27ae60"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'+
+      escHtml(lead.whatsapp)+
+    '</div>'+
+    '<div class="card-date">📅 '+lead.date+'</div>'+
+    nota+
+    '<div class="card-actions">'+
+      actionBtns+
+      wppBtn+
+      '<button class="card-btn" style="background:#f5f5f3;color:#555;border:1px solid #ddd" onclick="openEdit(\''+lead.id+'\')">✏️ Editar</button>'+
+    '</div>';
+
+  // Drag events
+  div.addEventListener('dragstart', function(e){
+    dragId = lead.id;
+    setTimeout(function(){ div.classList.add('dragging'); }, 0);
+  });
+  div.addEventListener('dragend', function(){
+    div.classList.remove('dragging');
+    dragId = null;
+  });
+
+  return div;
+}
+
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Drag & Drop ──
+function onDragOver(e){
+  e.preventDefault();
+  e.currentTarget.classList.add('drag-over');
+}
+function onDragLeave(e){
+  e.currentTarget.classList.remove('drag-over');
+}
+function onDrop(e, status){
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if(dragId) moveLead(dragId, status);
+}
+
+// ── Actions ──
+function moveLead(id, newStatus){
+  var lead = leads.find(function(l){ return l.id===id; });
+  if(!lead || lead.status === newStatus) return;
+  lead.status = newStatus;
+  saveLeads();
+  render();
+  showToast('Lead movido para ' + colLabels[newStatus]);
+}
+
+function openWpp(num, nome){
+  var msg = encodeURIComponent('Olá! Aqui é da Visia — entrando em contato conforme sua solicitação de demonstração. Tudo bem?');
+  window.open('https://wa.me/55'+num+'?text='+msg, '_blank');
+}
+
+function openEdit(id){
+  var lead = leads.find(function(l){ return l.id===id; });
+  if(!lead) return;
+  editId = id;
+  document.getElementById('edit-nome').value = lead.nome;
+  document.getElementById('edit-wpp').value = lead.whatsapp;
+  document.getElementById('edit-nota').value = lead.nota || '';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  editId = null;
+}
+function saveEdit(){
+  var lead = leads.find(function(l){ return l.id===editId; });
+  if(!lead) return;
+  lead.nome = document.getElementById('edit-nome').value.trim() || lead.nome;
+  lead.whatsapp = document.getElementById('edit-wpp').value.trim();
+  lead.nota = document.getElementById('edit-nota').value.trim();
+  saveLeads();
+  render();
+  closeModal();
+  showToast('Lead atualizado!');
+}
+
+function confirmClear(){
+  if(confirm('Apagar todos os leads? Esta ação não pode ser desfeita.')) {
+    leads = [];
+    saveLeads();
+    render();
+    showToast('Leads apagados.');
+  }
+}
+
+// ── Toast ──
+function showToast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+// ── Netlify Forms API ──
+// Substitua YOUR_SITE_ID pelo ID do seu site no Netlify (Settings → General → Site ID)
+// e YOUR_TOKEN pelo Personal Access Token (User Settings → Applications → New access token)
+var NETLIFY_SITE_ID = '60e42cfd-5e2b-4ff3-a90e-2dfe0c660ed5';
+var NETLIFY_TOKEN   = 'nfp_E135pBpKoJWimSBiDzqXuQfHiXfq4Tr86119';
+var FORM_NAME       = 'visia-leads';
+var lastCount       = 0;
+
+function fetchNetlifyLeads(){
+  if(NETLIFY_SITE_ID === 'SEU_SITE_ID_AQUI') return; // ainda não configurado
+  fetch('https://api.netlify.com/api/v1/sites/' + NETLIFY_SITE_ID + '/forms', {
+    headers: { 'Authorization': 'Bearer ' + NETLIFY_TOKEN }
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(forms){
+    var form = forms.find(function(f){ return f.name === FORM_NAME; });
+    if(!form) return;
+    return fetch('https://api.netlify.com/api/v1/forms/' + form.id + '/submissions?per_page=100', {
+      headers: { 'Authorization': 'Bearer ' + NETLIFY_TOKEN }
+    });
+  })
+  .then(function(r){ return r && r.json(); })
+  .then(function(subs){
+    if(!subs || !Array.isArray(subs)) return;
+    // Sincroniza: adiciona novos leads sem sobrescrever status/notas existentes
+    var changed = false;
+    subs.forEach(function(sub){
+      var id = 'netlify_' + sub.id;
+      var exists = leads.find(function(l){ return l.id === id; });
+      if(!exists){
+        leads.push({
+          id: id,
+          nome: sub.data.nome || '(sem nome)',
+          whatsapp: sub.data.whatsapp || '',
+          status: 'gerado',
+          date: new Date(sub.created_at).toLocaleString('pt-BR'),
+          nota: ''
+        });
+        changed = true;
+      }
+    });
+    if(changed){ saveLeads(); render(); showToast('Novo lead recebido! 🔔'); }
+  })
+  .catch(function(e){ console.log('Netlify API:', e); });
+}
+
+// Aviso de configuração pendente
+function checkConfig(){
+  if(NETLIFY_SITE_ID === 'SEU_SITE_ID_AQUI'){
+    var warn = document.createElement('div');
+    warn.style.cssText = 'background:#fff3dc;border:1px solid #EF9F27;border-radius:8px;padding:10px 16px;font-size:12px;color:#854F0B;margin:12px 24px 0;line-height:1.6';
+    warn.innerHTML = '⚙️ <strong>Configuração pendente:</strong> Para receber leads em tempo real de qualquer dispositivo, edite o pipeline e insira seu <code>NETLIFY_SITE_ID</code> e <code>NETLIFY_TOKEN</code>. <a href="https://app.netlify.com/user/applications" target="_blank" style="color:#1a6fff">Gerar token aqui →</a>';
+    document.querySelector('.stats-bar').after(warn);
+  }
+}
+
+// ── Poll para novos leads ──
+function pollNewLeads(){
+  fetchNetlifyLeads();
+  // fallback: também verifica localStorage (mesmo dispositivo)
+  try{
+    var raw = localStorage.getItem('visia_leads_v1');
+    if(raw){
+      var fresh = JSON.parse(raw);
+      fresh.forEach(function(fl){
+        if(!leads.find(function(l){ return l.id === fl.id; })){
+          leads.push(fl);
+          saveLeads();
+          render();
+        }
+      });
+    }
+  }catch(e){}
+}
+
+// ── Fechar modal clicando fora ──
+document.getElementById('modal').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
+
+// ── Init ──
+loadLeads();
+render();
+checkConfig();
+fetchNetlifyLeads();
+setInterval(pollNewLeads, 30000); // atualiza a cada 30s
+</script>
+</body>
+</html>
