@@ -849,19 +849,17 @@ function leadNext(){
         s.style.display = 'block';
         s.querySelector('.lead-success-title').textContent = 'Perfeito, ' + leadData.nome + '!';
 
-        // ── Envia lead para Netlify Forms (funciona em qualquer dispositivo) ──
-        var formData = new URLSearchParams();
-        formData.append('form-name', 'visia-leads');
-        formData.append('nome', leadData.nome);
-        formData.append('whatsapp', leadData.whatsapp);
-        formData.append('data', new Date().toLocaleString('pt-BR'));
-        formData.append('bot-field', '');
-
-        fetch('/', {
+        // ── Envia lead para Formspree ──
+        fetch('https://formspree.io/f/mjgzewop', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: formData.toString()
-        }).catch(function(e){ console.log('Netlify Forms:', e); });
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nome: leadData.nome,
+            whatsapp: leadData.whatsapp,
+            data: new Date().toLocaleString('pt-BR'),
+            _subject: '🔔 Novo lead Visia: ' + leadData.nome
+          })
+        }).catch(function(e){ console.log('Formspree:', e); });
 
         // Remove botão de WA da tela de sucesso
         var wppBtn = document.getElementById('lead-wpp-btn');
